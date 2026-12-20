@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * ЭХЛЭЛИЙН тестүүд — ангиудын ДУНДААС авсан "аюулгүй" утгууд.
@@ -66,5 +68,73 @@ class TicketPricingTest {
     @DisplayName("finalPrice: 10 хүний бүлэг, энгийн өдөр 8500")
     void groupDiscountWeekday() {
         assertEquals(8500, tp.finalPrice(30, false, 10));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "0, 0",
+        "1, 0",
+        "3, 0",
+        "4, 0",
+        "5, 0",
+        "6, 5000",
+        "7, 5000",
+        "15, 5000",
+        "16, 5000",
+        "17, 5000",
+        "18, 10000",
+        "19, 10000",
+        "25, 10000",
+        "63, 10000",
+        "64, 10000",
+        "65, 4000",
+        "66, 4000",
+        "70, 4000",
+        "119, 4000",
+        "120, 4000"
+    })
+    void basePriceByAge(int age, int expected) {
+        assertEquals(expected, tp.basePrice(age));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "-1",
+        "121"
+    })
+    void rejectsInvalidAge(int age) {
+        assertThrows(IllegalArgumentException.class, () -> tp.basePrice(age));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "25, false, 1, 10000",
+        "25, true, 1, 12000",
+        "25, false, 2, 10000",
+        "25, true, 2, 12000",
+        "25, false, 5, 10000",
+        "25, true, 5, 12000",
+        "25, false, 9, 10000",
+        "25, true, 9, 12000",
+        "25, false, 10, 8500",
+        "25, true, 10, 10200",
+        "25, false, 11, 8500",
+        "25, true, 11, 10200",
+        "25, false, 15, 8500",
+        "25, true, 15, 10200",
+        "3, true, 10, 0",
+        "15, true, 10, 5100",
+        "70, true, 10, 4080"
+    })
+    void finalPriceByDayAndGroup(int age, boolean weekend, int groupSize, int expected) {
+        assertEquals(expected, tp.finalPrice(age, weekend, groupSize));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "25, false, 0"
+    })
+    void rejectsInvalidGroup(int age, boolean weekend, int groupSize) {
+        assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(age, weekend, groupSize));
     }
 }
