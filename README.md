@@ -1,5 +1,7 @@
 # Лаб 16 — Кино театрын тасалбарын үнэ
 
+**П.Пүрэвдаш · B232270144**
+
 F.CSA313 Программ хангамжийн чанарын баталгаа ба тест (2026 намар)
 
 ## Ажиллуулах орчин
@@ -30,6 +32,8 @@ OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
 | 3 | 55 — `price / 20` | Амралтын өдөр 20% нэмнэ. 25 настай нэг хүний үнэ 12000₮ болно. | `finalPriceByDayAndGroup[2]` · `expected: <12000> but was: <10500>` | Хувийн тооцоо |
 
 [Шууд push хийсэн туршилтаар](results/direct-push-rejected.txt) GitHub өөрчлөлтийг PR-аар оруулах, `build` шалгалт давах шаардлага тавьсан.
+
+[PR #1-ийн кодын шалгалт](https://github.com/pube2005/chanar_lab16/pull/1#pullrequestreview-6430828938) · [PR #2-ын PIT тайлан](https://github.com/pube2005/chanar_lab16/pull/2)
 
 ## Локал шалгалт
 
